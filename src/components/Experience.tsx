@@ -1,4 +1,5 @@
 import Reveal from "./Reveal";
+import SectionLabel from "./SectionLabel";
 
 const jobs = [
   {
@@ -50,20 +51,16 @@ const jobs = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="relative px-6 py-28">
+    <section id="experience" className="relative px-6 py-24 sm:py-28">
       <div className="mx-auto max-w-5xl">
-        <Reveal>
-          <p className="font-mono text-xs sm:text-sm text-accent-2 tracking-[0.3em] uppercase">
-            02 · Expérience
-          </p>
-        </Reveal>
+        <SectionLabel n="02" title="Expérience" />
 
         <div className="mt-10 space-y-10">
           {jobs.map((job, i) => (
             <Reveal key={job.org} delay={i * 0.08}>
               <div className="relative border-l border-white/10 pl-6">
-                <div className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-accent shadow-[0_0_12px_var(--accent)]" />
-                <p className="font-mono text-xs text-foreground/40">
+                <div aria-hidden="true" className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-accent shadow-[0_0_12px_var(--accent)]" />
+                <p className="font-mono text-xs text-foreground/50">
                   {job.period}
                 </p>
                 <h3 className="mt-1 text-xl font-semibold sm:text-2xl">
@@ -77,13 +74,13 @@ export default function Experience() {
                     rel="noreferrer"
                     className="mt-1 inline-block font-mono text-xs text-accent-2 hover:text-accent"
                   >
-                    → {job.linkLabel}
+                    <span aria-hidden="true">→ </span>{job.linkLabel}
                   </a>
                 )}
-                <ul className="mt-4 space-y-2 text-sm text-foreground/70">
+                <ul className="mt-4 space-y-2 text-sm text-foreground/75">
                   {job.points.map((p) => (
                     <li key={p} className="flex gap-2">
-                      <span className="text-accent">▹</span>
+                      <span aria-hidden="true" className="text-accent">▹</span>
                       <span>{p}</span>
                     </li>
                   ))}

@@ -9,14 +9,16 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <div className="relative flex flex-1 flex-col">
-      <div className="scanline" />
-      <div className="noise-vignette" />
+      <div className="scanline" aria-hidden="true" />
+      <div className="noise-vignette" aria-hidden="true" />
       <Nav />
-      <Hero />
-      <About />
-      <Experience />
-      <Projects />
-      <Skills />
+      <main id="main">
+        <Hero />
+        <About />
+        <Experience />
+        <Projects />
+        <Skills />
+      </main>
       <Footer />
     </div>
   );

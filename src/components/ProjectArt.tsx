@@ -1,13 +1,13 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 
-const draw = {
+const draw: Variants = {
   hidden: { pathLength: 0, opacity: 0 },
   visible: (i: number = 0) => ({
     pathLength: 1,
     opacity: 1,
-    transition: { pathLength: { duration: 1.1, delay: i * 0.12, ease: "easeInOut" }, opacity: { duration: 0.3, delay: i * 0.12 } },
+    transition: { pathLength: { duration: 1.1, delay: i * 0.12, ease: "easeInOut" as const }, opacity: { duration: 0.3, delay: i * 0.12 } },
   }),
 };
 

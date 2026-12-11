@@ -1,5 +1,9 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { Download, Menu, X } from "lucide-react";
+import { site } from "@/lib/site";
+
 const links = [
   { href: "#about", label: "Profil" },
   { href: "#experience", label: "Expérience" },
@@ -9,25 +13,137 @@ const links = [
 ];
 
 export default function Nav() {
+  const [active, setActive] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Surligne la section visible à l'écran.
+  useEffect(() => {
+    const sections = links
+      .map((l) => document.querySelector<HTMLElement>(l.href))
+      .filter((el): el is HTMLElement => el !== null);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    sections.forEach((s) => observer.observe(s));
+
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      if (window.scrollY < 200) setActive(null);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  // Ferme le menu mobile avec Échap.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
-    <header className="fixed top-0 inset-x-0 z-40 border-b border-white/5 bg-[#05070a]/70 backdrop-blur-md">
-      <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4 font-mono text-xs sm:text-sm">
-        <a href="#top" className="text-accent tracking-widest">
+    <header
+      className={`fixed inset-x-0 top-0 z-40 border-b backdrop-blur-md transition-colors ${
+        open
+          ? "border-white/5 bg-background/95"
+          : scrolled
+            ? "border-white/5 bg-background/80"
+            : "border-transparent bg-background/40"
+      }`}
+    >
+      <nav
+        aria-label="Navigation principale"
+        className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4 font-mono text-sm"
+      >
+        <a
+          href="#top"
+          className="tracking-widest text-accent"
+          aria-label="Malek Baouindi, retour en haut"
+          onClick={() => setOpen(false)}
+        >
           MB<span className="text-foreground/40">_</span>
         </a>
-        <ul className="flex gap-4 sm:gap-6 text-foreground/60">
+
+        <ul className="hidden items-center gap-6 text-foreground/60 md:flex">
           {links.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
-                className="transition-colors hover:text-accent"
+                aria-current={active === l.href ? "true" : undefined}
+                className={`transition-colors hover:text-accent ${
+                  active === l.href ? "text-accent" : ""
+                }`}
               >
                 {l.label}
               </a>
             </li>
           ))}
+          <li>
+            <a
+              href={site.cv}
+              download
+              className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 px-3 py-1 text-accent transition-colors hover:bg-accent hover:text-background"
+            >
+              <Download size={14} aria-hidden="true" /> CV
+            </a>
+          </li>
         </ul>
+
+        <button
+          type="button"
+          className="-mr-2 p-2 text-foreground/70 hover:text-accent md:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? <X size={20} /> : <Menu size={20} />}
+        </button>
       </nav>
+
+      {open && (
+        <ul
+          id="mobile-menu"
+          className="mx-auto flex max-w-5xl flex-col gap-1 px-6 pb-6 font-mono text-base md:hidden"
+        >
+          {links.map((l) => (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className={`block rounded-lg px-2 py-2.5 transition-colors hover:bg-white/[0.04] hover:text-accent ${
+                  active === l.href ? "text-accent" : "text-foreground/75"
+                }`}
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+          <li className="mt-2">
+            <a
+              href={site.cv}
+              download
+              onClick={() => setOpen(false)}
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-medium text-background"
+            >
+              <Download size={16} aria-hidden="true" /> Télécharger le CV
+            </a>
+          </li>
+        </ul>
+      )}
     </header>
   );
 }

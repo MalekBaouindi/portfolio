@@ -1,9 +1,10 @@
 import Reveal from "./Reveal";
+import SectionLabel from "./SectionLabel";
 
 const groups = [
   {
     label: "Cloud & IaC",
-    items: ["OpenStack", "Kubernetes", "Docker", "Terraform", "Ansible", "AWS", "Prometheus", "Grafana"],
+    items: ["OpenStack", "Kubernetes", "Docker", "Terraform", "Ansible", "AWS (fondamentaux)", "Prometheus", "Grafana"],
   },
   {
     label: "CI/CD & Sécurité",
@@ -27,64 +28,78 @@ const groups = [
   },
 ];
 
+const cards = [
+  {
+    label: "Formation",
+    lines: [
+      "Cycle Ingénieur — Architecture IT & Cloud Computing (ArcTic), ESPRIT (2024 → présent)",
+      "Licence en Business Intelligence, FSEG Tunis (2021 → 2024)",
+    ],
+  },
+  {
+    label: "Certifications",
+    lines: [
+      "AWS Academy Graduate — Cloud Foundations",
+      "CCNA : Switching, Routing, and Wireless Essentials — Cisco Networking Academy, ESPRIT",
+    ],
+  },
+  {
+    label: "Engagement",
+    lines: [
+      "Co-fondateur d'une startup ayant obtenu le pré-label Startup Act (Tunisie)",
+      "Vice-Président JCI · Trésorier Rotaract Club",
+      "Consultant Optima & Métis Junior Entreprise",
+    ],
+  },
+  {
+    label: "Langues",
+    lines: ["Français (B2) · Anglais (B2) · Arabe (langue maternelle)"],
+  },
+];
+
 export default function Skills() {
   return (
-    <section id="skills" className="relative px-6 py-28">
+    <section id="skills" className="relative px-6 py-24 sm:py-28">
       <div className="mx-auto max-w-5xl">
-        <Reveal>
-          <p className="font-mono text-xs sm:text-sm text-accent-2 tracking-[0.3em] uppercase">
-            04 · Stack
-          </p>
-        </Reveal>
+        <SectionLabel n="04" title="Stack" />
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2">
+        <div className="mt-10 grid gap-8 sm:grid-cols-2">
           {groups.map((g, i) => (
             <Reveal key={g.label} delay={i * 0.05}>
               <div>
-                <h3 className="font-mono text-sm text-foreground/50">
-                  {g.label}
-                </h3>
-                <div className="mt-3 flex flex-wrap gap-2">
+                <h3 className="font-mono text-sm text-foreground/55">{g.label}</h3>
+                <ul className="mt-3 flex flex-wrap gap-2">
                   {g.items.map((s) => (
-                    <span
+                    <li
                       key={s}
                       className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 text-sm text-foreground/80 transition-colors hover:border-accent/50 hover:text-accent"
                     >
                       {s}
-                    </span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             </Reveal>
           ))}
         </div>
 
-        <Reveal delay={0.1}>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl border border-white/10 p-5">
-              <p className="font-mono text-xs text-foreground/40">Formation</p>
-              <p className="mt-2 text-sm text-foreground/80">
-                Cycle Ingénieur — Architecture IT &amp; Cloud Computing
-                (ArcTic), ESPRIT (2024 → présent)
-              </p>
-              <p className="mt-1 text-sm text-foreground/80">
-                Licence en Business Intelligence, FSEG Tunis (2021 → 2024)
-              </p>
-            </div>
-            <div className="rounded-2xl border border-white/10 p-5">
-              <p className="font-mono text-xs text-foreground/40">
-                Certifications
-              </p>
-              <p className="mt-2 text-sm text-foreground/80">
-                AWS Academy Graduate — Cloud Foundations
-              </p>
-              <p className="mt-1 text-sm text-foreground/80">
-                CCNA : Switching, Routing, and Wireless Essentials — Cisco
-                Networking Academy, ESPRIT
-              </p>
-            </div>
-          </div>
-        </Reveal>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2">
+          {cards.map((c, i) => (
+            <Reveal key={c.label} delay={0.05 + i * 0.04} className="h-full">
+              <div className="h-full rounded-2xl border border-white/10 p-5">
+                <h3 className="font-mono text-xs text-foreground/50">{c.label}</h3>
+                {c.lines.map((l, j) => (
+                  <p
+                    key={l}
+                    className={`${j === 0 ? "mt-2" : "mt-1"} text-sm text-foreground/80`}
+                  >
+                    {l}
+                  </p>
+                ))}
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
