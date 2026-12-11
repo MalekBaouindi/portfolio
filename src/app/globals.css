@@ -1,17 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --background: #05070a;
-  --foreground: #e6f1ec;
-  --accent: #39ff9d;
-  --accent-2: #5ec8ff;
+  --background: #070912;
+  --surface: #0d1122;
+  --foreground: #e8ecf6;
+  --muted: #8f98b0;
+  --accent: #8b5cf6; /* violet */
+  --accent-2: #22d3ee; /* cyan */
+  --accent-3: #34d399; /* vert */
+  --danger: #fb7185;
+  --warm: #fbbf24;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-2: var(--accent-2);
+  --color-accent-3: var(--accent-3);
+  --color-danger: var(--danger);
+  --color-warm: var(--warm);
   --font-display: var(--font-display);
   --font-mono: var(--font-mono);
 }
@@ -21,56 +31,77 @@ html {
   scroll-padding-top: 5rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .pulse-dot::after {
-    animation: none !important;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-display), sans-serif;
-  background-image:
-    linear-gradient(rgba(57, 255, 157, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(57, 255, 157, 0.055) 1px, transparent 1px);
-  background-size: 42px 42px;
-  background-position: center -1px;
 }
 
 ::selection {
   background: var(--accent);
-  color: #05070a;
+  color: #fff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-2);
   outline-offset: 3px;
   border-radius: 6px;
 }
 
-.glow-text {
-  text-shadow: 0 0 24px rgba(57, 255, 157, 0.35);
+/* Fond : grille légère qui s'efface vers le bas + halos colorés. */
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(139, 92, 246, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
 }
 
-/* Pastille « disponible » qui pulse doucement. */
+.aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, #c4b5fd 0%, var(--accent) 30%, var(--accent-2) 65%, var(--accent-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-gradient-brand {
+  background: linear-gradient(100deg, var(--accent) 0%, #6366f1 45%, var(--accent-2) 100%);
+}
+
+/* Carte à bordure dégradée. */
+.card-glow {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(140deg, rgba(139, 92, 246, 0.55), rgba(34, 211, 238, 0.15) 40%, rgba(255, 255, 255, 0.06) 70%, rgba(52, 211, 153, 0.35)) border-box;
+}
+
+/* Pastille « disponible ». */
 .pulse-dot {
   position: relative;
   display: inline-block;
   height: 8px;
   width: 8px;
   border-radius: 9999px;
-  background: var(--accent);
+  background: var(--accent-3);
 }
 .pulse-dot::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: var(--accent);
+  background: var(--accent-3);
   animation: pulse-ring 1.8s ease-out infinite;
 }
 @keyframes pulse-ring {
@@ -84,33 +115,38 @@ body {
   }
 }
 
-.scanline {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 50;
-  background: repeating-linear-gradient(
-    0deg,
-    rgba(255, 255, 255, 0.015) 0px,
-    rgba(255, 255, 255, 0.015) 1px,
-    transparent 1px,
-    transparent 3px
-  );
-  mix-blend-mode: overlay;
+/* Bandeau de technos qui défile. */
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
-.noise-vignette {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background: radial-gradient(ellipse at center, transparent 40%, #05070a 100%);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .pulse-dot::after,
+  .marquee-track {
+    animation: none !important;
+  }
 }
 
 @media print {
-  .scanline,
-  .noise-vignette,
-  header {
+  header,
+  .aurora,
+  .bg-grid {
     display: none !important;
   }
 }

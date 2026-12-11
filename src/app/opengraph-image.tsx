@@ -5,6 +5,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const tags = ["Cloud", "DevSecOps", "IA appliquée", "Full-stack"];
+const colors = ["#22d3ee", "#34d399", "#a78bfa", "#fbbf24"];
 
 export default function Image() {
   return new ImageResponse(
@@ -17,10 +18,10 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "#05070a",
+          background: "#070912",
           backgroundImage:
-            "linear-gradient(rgba(57,255,157,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(57,255,157,0.07) 1px, transparent 1px)",
-          backgroundSize: "42px 42px",
+            "radial-gradient(circle at 12% 10%, rgba(139,92,246,0.45), transparent 45%), radial-gradient(circle at 92% 30%, rgba(34,211,238,0.30), transparent 40%), linear-gradient(rgba(139,92,246,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(139,92,246,0.08) 1px, transparent 1px)",
+          backgroundSize: "100% 100%, 100% 100%, 44px 44px, 44px 44px",
           color: "#e6f1ec",
           fontFamily: "monospace",
         }}
@@ -30,7 +31,7 @@ export default function Image() {
             display: "flex",
             fontSize: 26,
             letterSpacing: 8,
-            color: "#5ec8ff",
+            color: "#22d3ee",
           }}
         >
           WHOAMI
@@ -55,9 +56,9 @@ export default function Image() {
                 display: "flex",
                 padding: "10px 22px",
                 borderRadius: 999,
-                border: "2px solid rgba(57,255,157,0.4)",
-                background: "rgba(57,255,157,0.06)",
-                color: "#39ff9d",
+                border: `2px solid ${colors[i]}66`,
+                background: `${colors[i]}1a`,
+                color: colors[i],
                 fontSize: 28,
               }}
             >

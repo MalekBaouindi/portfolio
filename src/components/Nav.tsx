@@ -70,7 +70,7 @@ export default function Nav() {
       >
         <a
           href="#top"
-          className="tracking-widest text-accent"
+          className="font-bold tracking-widest text-gradient"
           aria-label="Malek Baouindi, retour en haut"
           onClick={() => setOpen(false)}
         >
@@ -83,8 +83,8 @@ export default function Nav() {
               <a
                 href={l.href}
                 aria-current={active === l.href ? "true" : undefined}
-                className={`transition-colors hover:text-accent ${
-                  active === l.href ? "text-accent" : ""
+                className={`transition-colors hover:text-accent-2 ${
+                  active === l.href ? "text-accent-2" : ""
                 }`}
               >
                 {l.label}
@@ -95,7 +95,7 @@ export default function Nav() {
             <a
               href={site.cv}
               download
-              className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 px-3 py-1 text-accent transition-colors hover:bg-accent hover:text-background"
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-brand px-3.5 py-1.5 text-white transition-opacity hover:opacity-90"
             >
               <Download size={14} aria-hidden="true" /> CV
             </a>
@@ -104,7 +104,7 @@ export default function Nav() {
 
         <button
           type="button"
-          className="-mr-2 p-2 text-foreground/70 hover:text-accent md:hidden"
+          className="-mr-2 p-2 text-foreground/70 hover:text-accent-2 md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
@@ -124,8 +124,8 @@ export default function Nav() {
               <a
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className={`block rounded-lg px-2 py-2.5 transition-colors hover:bg-white/[0.04] hover:text-accent ${
-                  active === l.href ? "text-accent" : "text-foreground/75"
+                className={`block rounded-lg px-2 py-2.5 transition-colors hover:bg-white/[0.04] hover:text-accent-2 ${
+                  active === l.href ? "text-accent-2" : "text-foreground/75"
                 }`}
               >
                 {l.label}
@@ -137,7 +137,7 @@ export default function Nav() {
               href={site.cv}
               download
               onClick={() => setOpen(false)}
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-medium text-background"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-brand px-4 py-2 text-sm font-medium text-white"
             >
               <Download size={16} aria-hidden="true" /> Télécharger le CV
             </a>

@@ -1,5 +1,6 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
+import TechMarquee from "@/components/TechMarquee";
 import About from "@/components/About";
 import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
@@ -8,12 +9,11 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <div className="relative flex flex-1 flex-col">
-      <div className="scanline" aria-hidden="true" />
-      <div className="noise-vignette" aria-hidden="true" />
+    <div className="relative flex flex-1 flex-col overflow-x-clip">
       <Nav />
       <main id="main">
         <Hero />
+        <TechMarquee />
         <About />
         <Experience />
         <Projects />
